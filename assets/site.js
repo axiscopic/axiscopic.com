@@ -118,3 +118,19 @@
   var ano = document.querySelector("[data-ano]");
   if (ano) ano.textContent = new Date().getFullYear();
 })();
+
+// 16/11 (lei 353) — A VENDA CHEGA COM A ORIGEM. O link curto por origem (/relatorio8c = comentário fixado,
+// /relatorio8s = Short…) abre esta página com ?src=…; o botão de compra repassa o mesmo src ao checkout da Hotmart,
+// que o mostra no relatório de vendas. Sem ?src na página, o botão fica exatamente como era.
+(function () {
+  var m = /[?&]src=([^&#]+)/.exec(location.search);
+  if (!m) return;
+  var src = decodeURIComponent(m[1]).replace(/[^\w.-]/g, "").slice(0, 60);
+  if (!src) return;
+  var botoes = document.querySelectorAll('a[data-checkout="hotmart"]');
+  for (var i = 0; i < botoes.length; i++) {
+    var a = botoes[i], h = a.getAttribute("href") || "";
+    if (!/^https:\/\//.test(h) || /[?&]src=/.test(h)) continue;
+    a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") + "src=" + encodeURIComponent(src));
+  }
+})();
