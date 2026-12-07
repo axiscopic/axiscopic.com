@@ -110,7 +110,21 @@
 }
 
 /* título longo da página de venda */
-.hero h1.h1-longo { font-size: clamp(38px, 5.2vw, 66px); }
+/* 07/12: a fonte também obedece à ALTURA — em notebook largo e baixo (1280×800, 1366×768) o título de 8 linhas empurrava o botão de compra para fora da 1ª tela */
+.hero h1.h1-longo { font-size: clamp(38px, min(5.2vw, 6.2vh), 66px); }
 
 /* negrito do texto corrido (o **x** dos produtos) sobre o noir */
 .secao:not(.papel) p strong { color: var(--papel); }
+
+/* 07/12 — a barra de compra também no COMPUTADOR (antes só no celular): aparece quando o botão da abertura sai da
+   tela (site.js) e leva direto ao checkout. */
+@media (min-width: 761px) {
+  .barra-fixa { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 18px;
+    padding: 12px 14px 12px 22px; width: min(640px, calc(100% - 32px)); background: rgba(20, 17, 13, .96); border: 1px solid rgba(255, 191, 0, .35);
+    border-radius: 14px; box-shadow: 0 12px 40px rgba(0, 0, 0, .45); transition: transform .3s ease, opacity .3s ease; }
+  .barra-fixa div { display: grid; gap: 2px; min-width: 0; }
+  .barra-fixa b { font: 800 16px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .barra-fixa small { font: 500 12px/1.2 var(--mono); color: var(--cinza); }
+  .barra-fixa .botao { height: 48px; width: auto; margin-left: auto; padding: 0 22px; font-size: 16px; flex: none; }
+  .barra-fixa.escondida { transform: translate(-50%, 140%); opacity: 0; pointer-events: none; }
+}
