@@ -108,7 +108,7 @@
   });
 
   // a barra fixa só aparece quando o botão da abertura sai da tela
-  var barra = document.querySelector(".barra-fixa"), alvo = document.querySelector(".hero .botao");
+  var barra = document.querySelector(".barra-fixa"), alvo = document.querySelector(".hero .botao, .abre .botao");
   if (barra && alvo) {
     var conferir = function () { barra.classList.toggle("escondida", alvo.getBoundingClientRect().bottom > 0); };
     window.addEventListener("scroll", conferir, { passive: true });
