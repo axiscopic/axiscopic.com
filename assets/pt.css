@@ -128,3 +128,44 @@
   .barra-fixa .botao { height: 48px; width: auto; margin-left: auto; padding: 0 22px; font-size: 16px; flex: none; }
   .barra-fixa.escondida { transform: translate(-50%, 140%); opacity: 0; pointer-events: none; }
 }
+
+/* 07/12 — AMBIENTE ACONCHEGANTE NA PÁGINA DE VENDA (aprovado pelo Daniel na amostra). Luz quente e foco suave, não
+   foto demais: 3 cenas de banco livre (Pexels/Pixabay, do acervo) desfocadas e em âmbar — a mesa com luminária atrás
+   do dossiê no topo, a mesa com cheque atrás do preço, a casa no fecho. O lado do texto fica sempre escuro (leitura
+   primeiro); no celular o clima é mais discreto. Só vale em `.pagina-venda` — a home e as outras páginas não mudam. */
+.pagina-venda .hero { background: #14110D; }
+.pagina-venda .hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(20,17,13,.55) 0%, rgba(20,17,13,.88) 38%, rgba(20,17,13,.95) 100%),
+    url(img/amb_mesa_800.jpg) 62% top / cover no-repeat;
+}
+.pagina-venda .hero .wrap { z-index: 1; }
+.pagina-venda #preco, .pagina-venda .fecho { position: relative; isolation: isolate; }
+.pagina-venda #preco::before, .pagina-venda .fecho::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.pagina-venda #preco::before {
+  background: linear-gradient(180deg, rgba(20,17,13,.92), rgba(20,17,13,.74) 50%, rgba(20,17,13,.92)),
+              url(img/amb_cheque_800.jpg) center / cover no-repeat;
+}
+.pagina-venda .fecho::before {
+  background: linear-gradient(180deg, rgba(20,17,13,.95), rgba(20,17,13,.78) 55%, rgba(20,17,13,.92)),
+              url(img/amb_casal_800.jpg) center / cover no-repeat;
+}
+.pagina-venda #preco .caixa-preco { background: rgba(24, 20, 15, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+@media (min-width: 761px) {
+  .pagina-venda .hero::after {
+    background:
+      linear-gradient(90deg, #14110D 0%, #14110D 34%, rgba(20,17,13,.55) 52%, rgba(20,17,13,.18) 78%, rgba(20,17,13,.30) 100%),
+      linear-gradient(0deg, #14110D 0%, transparent 26%),
+      linear-gradient(180deg, rgba(20,17,13,.6) 0%, transparent 22%),
+      url(img/amb_mesa_1600.jpg) right center / auto 118% no-repeat;
+  }
+  .pagina-venda #preco::before {
+    background: radial-gradient(75% 85% at 50% 50%, rgba(20,17,13,.30), rgba(20,17,13,.88)),
+                url(img/amb_cheque_1600.jpg) center / cover no-repeat;
+  }
+  .pagina-venda .fecho::before {
+    background: linear-gradient(90deg, rgba(20,17,13,.95) 0%, rgba(20,17,13,.80) 50%, rgba(20,17,13,.55) 100%),
+                url(img/amb_casal_1600.jpg) center / cover no-repeat;
+  }
+}
